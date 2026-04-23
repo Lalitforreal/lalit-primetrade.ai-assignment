@@ -90,6 +90,28 @@ package.json
 
 ---
 
+## 📈 Scalability Notes
+
+This system is designed with scalability and extensibility in mind:
+
+- **Stateless Authentication (JWT):**  
+  The backend uses JWT-based authentication, making the system stateless and suitable for horizontal scaling across multiple servers.
+
+- **Modular Architecture:**  
+  The codebase is organized into modules (auth, product), allowing easy separation into microservices if needed.
+
+- **Database Scalability:**  
+  MongoDB supports horizontal scaling via sharding, making it suitable for handling large datasets.
+
+- **Caching (Future Enhancement):**  
+  Frequently accessed data such as product listings can be cached using Redis to reduce database load and improve response time.
+
+- **Load Balancing:**  
+  The application can be deployed behind a load balancer (e.g., NGINX) to distribute traffic across multiple instances.
+
+- **Extensibility:**  
+  New modules (orders, payments, analytics) can be added without affecting existing functionality due to the modular design.
+
 ## ⚙️ Getting Started
 
 ### 1. Clone the repository
@@ -136,16 +158,7 @@ Steps:
 * Role-based authorization middleware
 * Input validation for all endpoints
 
-⸻
 
-📈 Scalability Considerations
-
-* Stateless JWT authentication enables horizontal scaling
-* Modular architecture allows separation into microservices
-* Redis caching can be added for frequently accessed data
-* Load balancing can be implemented using NGINX
-
-⸻
 
 🚀 Future Improvements
 
